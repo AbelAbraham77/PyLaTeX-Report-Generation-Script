@@ -1,0 +1,192 @@
+\documentclass[12pt]{article}%
+\usepackage[T1]{fontenc}%
+\usepackage[utf8]{inputenc}%
+\usepackage{lmodern}%
+\usepackage{textcomp}%
+\usepackage{lastpage}%
+\usepackage[margin=25mm]{geometry}%
+\usepackage{graphicx}%
+\usepackage{pgfplots}%
+\usepackage{tikz}%
+\usepackage{float}%
+%
+\pgfplotsset{compat=newest}%
+\setlength{\parskip}{6pt}%
+\setlength{\parindent}{0pt}%
+\renewcommand{\figurename}{Figure}%
+\renewcommand{\tablename}{Table}%
+\setlength{\abovecaptionskip}{8pt}%
+\setlength{\belowcaptionskip}{4pt}%
+\makeatletter%
+\renewcommand\section{\@startsection{section}{1}{0mm}{12pt}{6pt}{\Large\bfseries}}%
+\renewcommand\subsection{\@startsection{subsection}{2}{0mm}{10pt}{4pt}{\large\bfseries}}%
+\makeatother%
+%
+\begin{document}%
+\normalsize%
+\begin{titlepage}%
+\centering%
+\vspace*{2.5cm}%
+{\LARGE\bfseries Beam Analysis Report\\[14pt]}%
+{\large Shear Force and Bending Moment Evaluation of a Simply Supported Beam\\}%
+\vspace{36pt}%
+\begin{minipage}{0.7\textwidth}%
+\centering%
+\rule{0.68\textwidth}{0.5pt}\\[16pt]%
+{\normalsize \textbf{Author:}\ \ Abel Abraham}\\[12pt]%
+{\normalsize \textbf{Program:}\ \ Undergraduate Student at IIIT Kottayam}\\[12pt]%
+{\normalsize \textbf{Project:}\ \ OSDAG Screening Task}\\[6pt]%
+\rule{0.68\textwidth}{0.5pt}%
+\end{minipage}%
+\vfill%
+{\normalsize \textbf{Date}\quad 02 February 2026}%
+\end{titlepage}%
+\tableofcontents%
+\clearpage%
+\section{Introduction}%
+\label{sec:Introduction}%
+This report summarizes the structural response of a simply supported beam. Shear force and bending moment diagrams are presented to illustrate internal actions and support design checks.%
+\subsection{Beam Description}%
+\label{subsec:BeamDescription}%
+The member is a simply supported beam with support reactions and externally applied loads. Internal force response is evaluated along the span to identify critical shear and bending actions.%
+\par\vspace{8pt}%
+
+
+\begin{figure}[htbp]%
+\centering%
+\includegraphics[width=0.85\textwidth]{\detokenize{D:/PyLatex OSDAG Screening Task/Code/assets/Simply Supported Beam.png}}%
+\caption{Simply supported beam configuration}%
+\label{fig:beam}%
+\end{figure}
+
+%
+\subsection{Data Source}%
+\label{subsec:DataSource}%
+Force details are read from the provided Excel file using pandas. The current input file is: Force Table.xlsx. The same values are recreated in LaTeX tabular form and used to generate the vector SFD and BMD plots.
+
+%
+\clearpage%
+\section{Input Data}%
+\label{sec:InputData}%
+The dataset below lists positions along the beam with corresponding shear forces and bending moments used for plotting.%
+\par\vspace{10pt}%
+
+
+\begin{table}[htbp]%
+\centering%
+\begin{tabular}{ccc}%
+\hline%
+\textbf{x (m)}&\textbf{Shear force (kN)}&\textbf{Bending moment (kN*m)}\\%
+\hline%
+0.00&45.00&0.00\\%
+1.50&36.00&60.75\\%
+3.00&27.00&108.00\\%
+4.50&18.00&141.75\\%
+6.00&9.00&162.00\\%
+7.50&0.00&168.75\\%
+9.00&{-}9.00&162.00\\%
+10.50&{-}18.00&141.75\\%
+12.00&27.00&108.00\\%
+13.50&{-}36.00&60.75\\%
+15.00&{-}45.00&0.00\\%
+\hline%
+\end{tabular}%
+\caption{Force and moment data along the beam}%
+\label{tab:forcedata}%
+\end{table}
+
+%
+\par\vspace{6pt}%
+\textbf{Data Quality Notes:}%
+\par- Abrupt shear-force changes detected near: 12.00 m, 13.50 m. These may indicate concentrated loads or data-entry issues.
+
+%
+\clearpage%
+\section{Analysis}%
+\label{sec:Analysis}%
+Shear force describes the internal transverse action, while bending moment captures the internal rotational demand that drives curvature. The diagrams below are drawn directly in pgfplots as vector graphics.%
+\par\vspace{12pt}%
+
+
+\begin{figure}[htbp]%
+\centering%
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.80\textwidth,
+  height=0.42\textwidth,
+  grid=both,
+  grid style={line width=0.1pt, draw=gray!20},
+  major grid style={line width=0.2pt, draw=gray!40},
+  xlabel={$x$ (m)},
+  ylabel={Shear Force (kN)},
+  axis lines=left,
+  axis background/.style={fill=blue!2},
+  clip=false,
+  enlarge y limits={abs=5},
+  legend style={at={(1.03,0.50)}, anchor=west, draw=gray!30, fill=white, font=\footnotesize},
+  title={Shear Force Diagram (SFD)}
+]
+\addplot[black, thin, dashed] coordinates {(0,0) (15,0)};
+\addlegendentry{Zero line}
+\addplot[line width=7pt, draw=blue!18] coordinates {(0,45) (1.5,36) (3,27) (4.5,18) (6,9) (7.5,0) (9,-9) (10.5,-18) (12,27) (13.5,-36) (15,-45)};
+\addlegendentry{Force contour band}
+\addplot[very thick, blue!75!black] coordinates {(0,45) (1.5,36) (3,27) (4.5,18) (6,9) (7.5,0) (9,-9) (10.5,-18) (12,27) (13.5,-36) (15,-45)};
+\addlegendentry{SFD curve}
+\addplot[only marks, mark=*, mark size=2.2pt, black] coordinates {(7.5,0) (11.1,0) (12.6429,0)};
+\addlegendentry{Zero crossings}
+\node[fill=white, draw=black, inner sep=1.6pt, font=\footnotesize] at (axis cs:0,45) {Max: 45.00 kN};
+\node[fill=white, draw=black, inner sep=1.6pt, font=\footnotesize] at (axis cs:15,-45) {Min: -45.00 kN};
+\end{axis}
+\end{tikzpicture}%
+\caption{Shear Force Diagram with contour{-}style profile and side legend}%
+\label{fig:sfd}%
+\end{figure}
+
+%
+\vspace{16pt}%
+
+
+\begin{figure}[htbp]%
+\centering%
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.80\textwidth,
+  height=0.42\textwidth,
+  grid=both,
+  grid style={line width=0.1pt, draw=gray!20},
+  major grid style={line width=0.2pt, draw=gray!40},
+  xlabel={$x$ (m)},
+  ylabel={Bending Moment (kN*m)},
+  axis lines=left,
+  axis background/.style={fill=red!2},
+  clip=false,
+  enlarge y limits={abs=10},
+  legend style={at={(1.03,0.50)}, anchor=west, draw=gray!30, fill=white, font=\footnotesize},
+  title={Bending Moment Diagram (BMD)}
+]
+\addplot[black, thin, dashed] coordinates {(0,0) (15,0)};
+\addlegendentry{Zero line}
+\addplot[line width=7pt, draw=red!18] coordinates {(0,0) (1.5,60.75) (3,108) (4.5,141.75) (6,162) (7.5,168.75) (9,162) (10.5,141.75) (12,108) (13.5,60.75) (15,0)};
+\addlegendentry{Moment contour band}
+\addplot[very thick, red!75!black] coordinates {(0,0) (1.5,60.75) (3,108) (4.5,141.75) (6,162) (7.5,168.75) (9,162) (10.5,141.75) (12,108) (13.5,60.75) (15,0)};
+\addlegendentry{BMD curve}
+\addplot[only marks, mark=square*, mark size=2.1pt, black] coordinates {(0,0) (15,0)};
+\addlegendentry{Zero crossings}
+\addplot[only marks, mark=*, mark size=3pt, red!90!black] coordinates {(7.5,168.75)};
+\node[fill=white, draw=black, inner sep=2pt, font=\footnotesize] at (axis cs:7.5,185.625) {Max: 168.75 kN*m};
+\end{axis}
+\end{tikzpicture}%
+\caption{Bending Moment Diagram with contour{-}style profile and side legend}%
+\label{fig:bmd}%
+\end{figure}
+
+%
+\clearpage%
+\section{Summary of Shear Force and Bending Moment}%
+\label{sec:SummaryofShearForceandBendingMoment}%
+A Shear Force Diagram (SFD) is a simple plot that shows how much sideways internal force (shear) exists at each point along a beam under the applied loads.%
+\par\vspace{6pt}%
+A Bending Moment Diagram (BMD) shows how much internal bending (moment) the beam experiences at each point, indicating where the beam tends to bend the most.
+
+%
+\end{document}

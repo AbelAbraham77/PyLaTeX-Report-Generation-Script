@@ -1,0 +1,33 @@
+# LaTeX intermediate/build files
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.ilg
+*.ind
+*.lof
+*.log
+*.lot
+*.out
+*.run.xml
+*.synctex.gz
+*.toc
+*.xdv
+*.nav
+*.snm
+*.vrb
+
+# Latexmk and minted cache dirs
+_latexmk/
+_minted*/
+
+# Generated PDFs (optional; remove this line if you want PDFs tracked)
+# *.pdf
+
+# Common editor/OS noise
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
